@@ -35,7 +35,7 @@ npm run preview:cf
 
 打开 http://localhost:8788
 
-本地预览可以先保留 `wrangler.toml` 里的占位 `database_id`，真正部署时再换成自己的 D1 ID。
+本地预览可以先保留 `wrangler.toml` 里的占位 `database_id`。正式部署时，在 Cloudflare Pages 控制台绑定自己的 D1，变量名用 `DB`。公开仓库里不要写真实数据库 ID。
 
 ## 目录
 
