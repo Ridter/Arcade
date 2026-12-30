@@ -1,0 +1,21 @@
+{
+  "name": "kidarcade",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "preview:cf": "vite build && wrangler pages dev dist",
+    "db:init:local": "wrangler d1 execute kidarcade-db --local --file=./schema.sql",
+    "db:reset:local": "wrangler d1 execute kidarcade-db --local --command \"DROP TABLE IF EXISTS auth_attempts; DROP TABLE IF EXISTS auth_challenges; DROP TABLE IF EXISTS battle_racers; DROP TABLE IF EXISTS battle_rooms; DROP TABLE IF EXISTS game_saves; DROP TABLE IF EXISTS players;\" && wrangler d1 execute kidarcade-db --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute kidarcade-db --remote --file=./schema.sql",
+    "deploy": "vite build && wrangler pages deploy dist --project-name=kidarcade"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6",
+    "wrangler": "^3.99.0"
+  }
+}

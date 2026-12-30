@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>键盘大追捕</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="cabinet">
+    <!-- 顶部街机状态栏 -->
+    <header class="topbar">
+      <div class="title-plate" id="btn-home" title="回到本游戏主菜单">
+        <a class="tbtn" href="../../" style="text-decoration:none;" title="返回首页" onclick="event.stopPropagation()">首页</a>
+        <span class="siren-light red"></span>
+        <span class="siren-light blue"></span>
+        <h1>键盘大追捕</h1>
+        <span class="badge-tag" id="hud-rank">见习小警官</span>
+      </div>
+
+      <div class="status-strip">
+        <div class="stat-box coin-box" id="btn-coin-shop" title="点击打开装备商店">
+          <span class="coin-icon">●</span>
+          <strong class="stat-v accent-gold" id="hud-coins">0</strong>
+          <span class="stat-k">金币</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-k">地图</span>
+          <strong class="stat-v" id="hud-map">操场</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-k">载具</span>
+          <strong class="stat-v" id="hud-vehicle">步行</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-k">连击</span>
+          <strong class="stat-v accent-orange" id="hud-combo">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-k">速度</span>
+          <strong class="stat-v accent-blue" id="hud-cpm">0 字/分</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-k">正确率</span>
+          <strong class="stat-v accent-green" id="hud-acc">100%</strong>
+        </div>
+      </div>
+
+      <div class="tool-buttons">
+        <button class="tbtn account-btn" id="btn-account" title="登录">
+          <span id="hud-player-name">登录</span>
+        </button>
+        <button class="tbtn quest-btn" id="btn-quests" title="今日任务">
+          任务 <span id="hud-quest-count">0/3</span>
+        </button>
+        <button class="tbtn shop-btn" id="btn-shop" title="商店">
+          商店<span class="shop-dot hidden" id="shop-dot"></span>
+        </button>
+        <button class="tbtn active" id="btn-bgm" title="音乐">音乐</button>
+        <button class="tbtn active" id="btn-sfx" title="音效">音效</button>
+        <button class="tbtn active" id="btn-voice" title="朗读">朗读</button>
+        <button class="tbtn active" id="btn-hints" title="指法">指法</button>
+        <button class="tbtn" id="btn-record" title="记录">记录</button>
+      </div>
+    </header>
+
+    <!-- CapsLock 提示条 -->
+    <div class="caps-warn hidden" id="caps-warn">
+      请关掉 Caps Lock
+    </div>
+
+    <!-- 核心宽屏画布舞台 -->
+    <section class="stage-frame" id="stage-frame">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- 主菜单浮层 -->
+      <div class="overlay menu-overlay" id="menu-overlay">
+        <div class="menu-panel">
+          <div class="menu-header">
+            <div class="menu-title-row">
+              <h2>选关</h2>
+            </div>
+          </div>
+
+          <div class="menu-controls-row">
+            <div class="option-group">
+              <span class="group-label">角色</span>
+              <div class="seg-btns" id="role-picker">
+                <button class="seg-btn active" data-role="police">警察</button>
+                <button class="seg-btn" data-role="thief">小偷</button>
+              </div>
+            </div>
+
+            <div class="option-group">
+              <span class="group-label">速度</span>
+              <div class="seg-btns" id="speed-picker">
+                <button class="seg-btn active" data-speed="easy">慢</button>
+                <button class="seg-btn" data-speed="normal">普通</button>
+                <button class="seg-btn" data-speed="fast">快</button>
+                <button class="seg-btn insane-btn" data-speed="insane">很快</button>
+              </div>
+            </div>
+
+            <div class="option-group map-group">
+              <span class="group-label">地图</span>
+              <div class="seg-btns" id="map-picker">
+                <button class="seg-btn active" data-map="auto">自动</button>
+                <button class="seg-btn" data-map="playground">操场</button>
+                <button class="seg-btn" data-map="beach">海滨</button>
+                <button class="seg-btn" data-map="night">夜路</button>
+                <button class="seg-btn" data-map="desert">峡谷</button>
+                <button class="seg-btn" data-map="snow">冰雪</button>
+                <button class="seg-btn" data-map="future">高架</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="course-grid" id="course-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 结算浮层 -->
+      <div class="overlay battle-overlay hidden" id="battle-overlay">
+        <div class="battle-panel">
+          <div class="battle-code-label">房间号</div>
+          <div class="battle-code" id="battle-code">----</div>
+          <p class="battle-status" id="battle-status">把房间号发给好友</p>
+          <div class="battle-racers" id="battle-racers"></div>
+          <button class="action-btn primary hidden" id="btn-battle-start">开始比赛</button>
+        </div>
+      </div>
+
+      <div class="battle-hud hidden" id="battle-hud">
+        <div class="battle-hud-me">我 <span id="battle-me-progress">0%</span></div>
+        <div class="battle-hud-foe"><span id="battle-foe-name">好友</span> <span id="battle-foe-progress">0%</span></div>
+      </div>
+
+      <div class="overlay result-overlay hidden" id="result-overlay">
+        <div class="result-panel">
+          <div class="result-stamp" id="result-stamp">抓获归案！</div>
+          <div class="res-stars" id="res-stars"></div>
+          <h2 id="result-title">太神速了，小警官！</h2>
+          <p class="result-sub" id="result-sub">成功在逃生口前拦住了怪盗黑猫！</p>
+          <div class="reward-banner" id="res-reward-line">本局获得 +0 金币</div>
+          <div class="result-grid">
+            <div class="r-item">
+              <span>打字速度</span>
+              <strong id="res-cpm">0 字/分</strong>
+            </div>
+            <div class="r-item">
+              <span>正确率</span>
+              <strong id="res-acc">100%</strong>
+            </div>
+            <div class="r-item">
+              <span>最高连击</span>
+              <strong id="res-combo">0</strong>
+            </div>
+            <div class="r-item">
+              <span>耗时</span>
+              <strong id="res-time">0 秒</strong>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button class="action-btn secondary" id="btn-back-menu">换一关</button>
+            <button class="action-btn shop-go" id="btn-res-shop">换装备</button>
+            <button class="action-btn primary" id="btn-retry">再来一局</button>
+            <button class="action-btn go" id="btn-next">下一关</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 打字卷轴条 -->
+    <section class="typing-bar" id="typing-bar">
+      <div class="typing-left">
+        <span class="course-pill" id="playing-course">准备</span>
+        <span class="meaning-pill" id="playing-meaning">F / J</span>
+      </div>
+      <div class="tape-window" id="tape-window" aria-label="待输入文字">
+        <div class="tape-track" id="tape-track"></div>
+      </div>
+      <div class="typing-right">
+        <span class="finger-badge" id="finger-badge">F</span>
+        <button class="mini-stop" id="btn-quit" title="返回">返回</button>
+      </div>
+    </section>
+
+    <!-- 复古实体机械键盘 + 左右手指法同步指引 -->
+    <section class="keyboard-board hints-on" id="keyboard-board">
+      <div class="kb-layout">
+        <!-- 左手卡通指法图 -->
+        <div class="hand-panel" aria-hidden="true">
+          <svg class="hand-svg" viewBox="0 0 160 115">
+            <rect x="34" y="54" width="88" height="48" rx="20" class="h-palm" />
+            <rect x="22" y="26" width="20" height="48" rx="10" class="h-finger hf-lp" data-hf="lp" />
+            <rect x="46" y="12" width="20" height="54" rx="10" class="h-finger hf-lr" data-hf="lr" />
+            <rect x="70" y="6" width="20" height="58" rx="10" class="h-finger hf-lm" data-hf="lm" />
+            <rect x="94" y="14" width="20" height="52" rx="10" class="h-finger hf-li" data-hf="li" />
+            <rect x="118" y="48" width="20" height="42" rx="10" transform="rotate(24 128 69)" class="h-finger hf-th" data-hf="th" />
+          </svg>
+          <span class="hand-title">左手</span>
+        </div>
+
+        <!-- 实体键盘 -->
+        <div class="kb-frame" id="virtual-keyboard"></div>
+
+        <!-- 右手卡通指法图 -->
+        <div class="hand-panel" aria-hidden="true">
+          <svg class="hand-svg" viewBox="0 0 160 115">
+            <rect x="38" y="54" width="88" height="48" rx="20" class="h-palm" />
+            <rect x="22" y="48" width="20" height="42" rx="10" transform="rotate(-24 32 69)" class="h-finger hf-th" data-hf="th" />
+            <rect x="46" y="14" width="20" height="52" rx="10" class="h-finger hf-ri" data-hf="ri" />
+            <rect x="70" y="6" width="20" height="58" rx="10" class="h-finger hf-rm" data-hf="rm" />
+            <rect x="94" y="12" width="20" height="54" rx="10" class="h-finger hf-rr" data-hf="rr" />
+            <rect x="118" y="26" width="20" height="48" rx="10" class="h-finger hf-rp" data-hf="rp" />
+          </svg>
+          <span class="hand-title">右手</span>
+        </div>
+      </div>
+
+      <div class="kb-footer">
+        <span class="legend"><i class="lg pinky"></i>小指</span>
+        <span class="legend"><i class="lg ring"></i>无名指</span>
+        <span class="legend"><i class="lg middle"></i>中指</span>
+        <span class="legend"><i class="lg index"></i>食指</span>
+        <span class="legend"><i class="lg thumb"></i>拇指</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- 装备与宠物奖励商店弹窗 -->
+  <div class="modal-mask hidden" id="shop-modal">
+    <div class="shop-card">
+      <div class="record-head">
+        <div class="shop-title-wrap">
+          <h3>商店</h3>
+          <span class="shop-coin-pill">金币 <strong id="shop-coins">0</strong></span>
+        </div>
+        <button class="close-x" id="btn-close-shop">×</button>
+      </div>
+      <div class="shop-tabs" id="shop-tabs">
+        <button class="seg-btn active" data-tab="hat">帽子</button>
+        <button class="seg-btn" data-tab="car">车子</button>
+        <button class="seg-btn" data-tab="pet">宠物</button>
+      </div>
+      <div class="shop-grid" id="shop-grid"></div>
+      <div class="record-foot">
+        <button class="action-btn primary" id="btn-shop-ok">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 每日任务弹窗 -->
+  <div class="modal-mask hidden" id="quest-modal">
+    <div class="record-card">
+      <div class="record-head">
+        <div class="shop-title-wrap">
+          <h3>任务</h3>
+          <span class="shop-coin-pill" id="quest-date-label">今天</span>
+        </div>
+        <button class="close-x" id="btn-close-quest">×</button>
+      </div>
+      <div class="quest-list" id="quest-list"></div>
+      <div class="record-foot">
+        <button class="action-btn primary" id="btn-quest-ok">去玩</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 云端小警官账号 & 好友排行榜弹窗 -->
+  <div class="modal-mask hidden" id="account-modal">
+    <div class="shop-card">
+      <div class="record-head">
+        <h3>账号</h3>
+        <button class="close-x" id="btn-close-account">×</button>
+      </div>
+      <div class="shop-tabs" id="account-tabs">
+        <button class="seg-btn active" data-tab="profile">账号</button>
+        <button class="seg-btn" data-tab="leaderboard">排行榜</button>
+      </div>
+
+      <!-- 账号登录/注册面板 -->
+      <div class="account-panel" id="account-panel-profile">
+        <div id="account-logged-out">
+          <div class="auth-mode-row" id="auth-mode-tabs">
+            <button class="seg-btn active" data-mode="login">登录</button>
+            <button class="seg-btn" data-mode="register">注册</button>
+          </div>
+          <div class="auth-form">
+            <label class="auth-field">
+              <span>昵称</span>
+              <input type="text" id="auth-nickname" maxlength="16" placeholder="比如 乐乐" autocomplete="username" />
+            </label>
+            <label class="auth-field">
+              <span>密码</span>
+              <input type="password" id="auth-pin" maxlength="4" inputmode="numeric" placeholder="4 位数字" autocomplete="current-password" />
+            </label>
+            <label class="auth-field">
+              <span>验证题</span>
+              <div class="captcha-row">
+                <strong id="auth-captcha-question">正在出题...</strong>
+                <button type="button" class="tbtn" id="btn-refresh-auth-captcha">换一题</button>
+              </div>
+              <input type="text" id="auth-captcha" maxlength="2" inputmode="numeric" placeholder="写出答案" autocomplete="off" />
+            </label>
+            <label class="auth-check hidden" id="auth-merge-wrap">
+              <input type="checkbox" id="auth-merge-local" checked />
+              <span>带上当前进度</span>
+            </label>
+            <div class="auth-msg hidden" id="auth-msg"></div>
+            <button class="action-btn primary" id="btn-auth-submit">登录</button>
+          </div>
+        </div>
+
+        <div id="account-logged-in" class="hidden">
+          <div class="cloud-profile-card">
+            <div>
+              <div class="cloud-name" id="cloud-nickname">小警官</div>
+              <div class="cloud-sub" id="cloud-sync-detail">已登录</div>
+            </div>
+            <span class="badge-tag" id="cloud-rank-tag">见习小警官</span>
+          </div>
+          <div class="auth-msg hidden" id="cloud-action-msg"></div>
+          <div class="cloud-actions">
+            <button class="action-btn go" id="btn-cloud-sync-now">同步</button>
+            <button class="action-btn secondary" id="btn-cloud-logout">退出</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 好友排行榜面板 -->
+      <div class="account-panel hidden" id="account-panel-leaderboard">
+        <div class="lb-head">
+          <button class="tbtn" id="btn-refresh-lb">刷新</button>
+        </div>
+        <div class="lb-list" id="lb-list">
+          <div class="lb-empty">正在加载好友排行榜...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 破案勋章与家长查看薄弱键弹窗 -->
+  <div class="modal-mask hidden" id="record-modal">
+    <div class="record-card">
+      <div class="record-head">
+        <h3>记录</h3>
+        <button class="close-x" id="btn-close-record">×</button>
+      </div>
+      <div class="record-nums">
+        <div class="rn-box"><span>等级</span><strong id="rec-rank">见习小警官</strong></div>
+        <div class="rn-box"><span>胜场</span><strong id="rec-wins">0</strong></div>
+        <div class="rn-box"><span>最高连击</span><strong id="rec-combo">0</strong></div>
+      </div>
+      <div class="record-sec">
+        <h4>勋章</h4>
+        <div class="badge-grid" id="rec-badges"></div>
+      </div>
+      <div class="record-sec">
+        <h4>易错键</h4>
+        <div class="weak-list" id="rec-weak">暂无</div>
+      </div>
+      <div class="save-box">
+        <span class="save-status" id="save-status">本地存档</span>
+        <div class="save-btns">
+          <button class="tbtn" id="btn-export-save" title="把进度保存成 JSON 文件">导出存档</button>
+          <button class="tbtn" id="btn-import-save" title="从 JSON 文件恢复进度">导入存档</button>
+          <input type="file" id="import-save-input" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+      <div class="record-foot">
+        <button class="tbtn" id="btn-clear-record">清空记录</button>
+        <button class="action-btn primary" id="btn-record-ok">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
