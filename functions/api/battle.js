@@ -1,53 +1,12 @@
-async function sha256Hex(text) {
-  const data = new TextEncoder().encode(text);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hash))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
+import { authenticate, jsonResp, randomRoomCode } from "../../shared/api-utils.js";
 
-function jsonResp(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
-}
-
-const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const ROOM_TTL_MS = 2 * 60 * 60 * 1000;
 const BATTLE_LEN = 40;
-
-async function authenticate(request, env) {
-  const rawId = request.headers.get("X-Player-Id") || "";
-  const token = request.headers.get("X-Player-Token") || "";
-  let id = "";
-  try {
-    id = decodeURIComponent(rawId).trim().toLowerCase();
-  } catch {
-    id = "";
-  }
-  if (!id || !token) return { error: "先登录再对战", status: 401 };
-
-  const row = await env.DB.prepare(
-    "SELECT id, nickname, pin_hash FROM players WHERE id = ?"
-  ).bind(id).first();
-  if (!row) return { error: "账号不存在", status: 404 };
-  const expectedToken = await sha256Hex(`${row.pin_hash}:session_v1`);
-  if (expectedToken !== token) return { error: "请重新登录", status: 401 };
-  return { row };
-}
-
-function randomCode() {
-  const bytes = crypto.getRandomValues(new Uint8Array(4));
-  return Array.from(bytes).map((b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join("");
-}
+const AUTH_OPTS = { missingMsg: "先登录再对战", invalidMsg: "请重新登录" };
 
 async function makeRoomCode(env) {
   for (let i = 0; i < 16; i++) {
-    const code = randomCode();
+    const code = randomRoomCode();
     const hit = await env.DB.prepare("SELECT code FROM battle_rooms WHERE code = ?").bind(code).first();
     if (!hit) return code;
   }
@@ -98,7 +57,7 @@ async function cleanupOldRooms(env, now) {
 export async function onRequestGet({ request, env }) {
   if (!env.DB) return jsonResp({ ok: false, error: "云端数据库还没准备好" }, 503);
   try {
-    const auth = await authenticate(request, env);
+    const auth = await authenticate(request, env, AUTH_OPTS);
     if (auth.error) return jsonResp({ ok: false, error: auth.error }, auth.status);
     const code = String(new URL(request.url).searchParams.get("code") || "").trim().toUpperCase();
     if (!/^[A-Z0-9]{4}$/.test(code)) return jsonResp({ ok: false, error: "房间号不对" }, 400);
@@ -115,7 +74,7 @@ export async function onRequestGet({ request, env }) {
 export async function onRequestPost({ request, env }) {
   if (!env.DB) return jsonResp({ ok: false, error: "云端数据库还没准备好" }, 503);
   try {
-    const auth = await authenticate(request, env);
+    const auth = await authenticate(request, env, AUTH_OPTS);
     if (auth.error) return jsonResp({ ok: false, error: auth.error }, auth.status);
 
     const body = await request.json();

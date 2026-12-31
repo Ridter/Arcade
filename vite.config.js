@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { resolve, dirname } from "node:path";
 import { readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -24,6 +25,7 @@ function discoverEntries() {
 
 export default defineConfig({
   base: "./",
+  plugins: [react()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
@@ -33,6 +35,12 @@ export default defineConfig({
   },
   server: {
     port: 5173,
-    open: true
+    open: true,
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:8788",
+        changeOrigin: true
+      }
+    }
   }
 });

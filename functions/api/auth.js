@@ -1,37 +1,4 @@
-async function sha256Hex(text) {
-  const data = new TextEncoder().encode(text);
-  const hash = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(hash))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
-}
-
-function jsonResp(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
-}
-
-function extractSummary(saveObj) {
-  const wins = Number(saveObj?.wins) || 0;
-  const bestScore = Number(saveObj?.bestCombo ?? saveObj?.bestScore) || 0;
-  const starsMap = saveObj?.courseStars && typeof saveObj.courseStars === "object" ? saveObj.courseStars : {};
-  const stars = Number.isFinite(Number(saveObj?.totalStars))
-    ? Number(saveObj.totalStars)
-    : Object.values(starsMap).reduce((sum, v) => sum + Math.max(0, Math.min(3, Number(v) || 0)), 0);
-  let rankName = typeof saveObj?.rankName === "string" && saveObj.rankName ? saveObj.rankName : "见习小警官";
-  if (!saveObj?.rankName) {
-    if (wins >= 20) rankName = "键盘大英雄";
-    else if (wins >= 10) rankName = "王牌警长";
-    else if (wins >= 5) rankName = "飞车警探";
-    else if (wins >= 2) rankName = "巡逻警员";
-  }
-  return { wins, stars, bestScore, rankName };
-}
+import { extractSummary, isValidPin, jsonResp, PIN_ERROR, sessionTokenFor, sha256Hex } from "../../shared/api-utils.js";
 
 function randomId() {
   const bytes = crypto.getRandomValues(new Uint8Array(8));
@@ -193,8 +160,8 @@ export async function onRequestPost({ request, env }) {
   if (nickname.length < 1 || nickname.length > 16) {
     return jsonResp({ ok: false, error: "昵称写 1 到 16 个字就好" }, 400);
   }
-  if (!/^\d{4}$/.test(pin)) {
-    return jsonResp({ ok: false, error: "密码要 4 位数字" }, 400);
+  if (!isValidPin(pin, { allowLegacy: action === "login" })) {
+    return jsonResp({ ok: false, error: PIN_ERROR }, 400);
   }
 
   const nicknameKey = nickname.toLowerCase();
@@ -221,7 +188,7 @@ export async function onRequestPost({ request, env }) {
       }
       const id = await makeUnique(env, "SELECT id FROM players WHERE id = ?", randomId);
       const pinHash = await pinHashFor(id, pin);
-      const token = await sha256Hex(`${pinHash}:session_v1`);
+      const token = await sessionTokenFor(pinHash);
 
       await env.DB.prepare(
         `INSERT INTO players (id, nickname, nickname_key, pin_hash, created_at, updated_at)
@@ -265,7 +232,7 @@ export async function onRequestPost({ request, env }) {
     }
 
     await clearFails(env, ip, nicknameKey);
-    const token = await sha256Hex(`${pinHash}:session_v1`);
+    const token = await sessionTokenFor(pinHash);
     const saved = await loadSave(env, player.id, gameId);
     return jsonResp(sessionPayload(player, token, saved.save, saved.updatedAt));
   } catch (err) {

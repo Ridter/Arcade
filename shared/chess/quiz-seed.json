@@ -1,0 +1,1809 @@
+[
+  {
+    "id": "zh-shan-next",
+    "subject": "语文",
+    "stem": "“停车坐爱枫林晚”的下一句是？",
+    "choices": [
+      "霜叶红于二月花",
+      "白云生处有人家",
+      "远上寒山石径斜",
+      "二月春风似剪刀"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-shan-who",
+    "subject": "语文",
+    "stem": "《山行》的作者是？",
+    "choices": [
+      "杜牧",
+      "李白",
+      "杜甫",
+      "王维"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-shan-season",
+    "subject": "语文",
+    "stem": "《山行》写的主要是哪个季节？",
+    "choices": [
+      "秋天",
+      "春天",
+      "夏天",
+      "冬天"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-liu",
+    "subject": "语文",
+    "stem": "“一年好景君须记”的下一句是？",
+    "choices": [
+      "最是橙黄橘绿时",
+      "霜叶红于二月花",
+      "春风又绿江南岸",
+      "映日荷花别样红"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-ye",
+    "subject": "语文",
+    "stem": "“知有儿童挑促织”的下一句是？",
+    "choices": [
+      "夜深篱落一灯明",
+      "飞入菜花无处寻",
+      "溪头卧剥莲蓬",
+      "忙趁东风放纸鸢"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-tian",
+    "subject": "语文",
+    "stem": "“两岸青山相对出”的下一句是？",
+    "choices": [
+      "孤帆一片日边来",
+      "轻舟已过万重山",
+      "唯见长江天际流",
+      "千里江陵一日还"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-xi",
+    "subject": "语文",
+    "stem": "“欲把西湖比西子”的下一句是？",
+    "choices": [
+      "淡妆浓抹总相宜",
+      "山色空蒙雨亦奇",
+      "只缘身在此山中",
+      "白银盘里一青螺"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-xi-who",
+    "subject": "语文",
+    "stem": "“欲把西湖比西子”这首诗的作者是？",
+    "choices": [
+      "苏轼",
+      "李白",
+      "白居易",
+      "杨万里"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-dong",
+    "subject": "语文",
+    "stem": "“白银盘里一青螺”写的是？",
+    "choices": [
+      "洞庭湖里的君山",
+      "杭州西湖",
+      "庐山瀑布",
+      "黄河"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-bai",
+    "subject": "语文",
+    "stem": "“两岸猿声啼不住”的下一句是？",
+    "choices": [
+      "轻舟已过万重山",
+      "千里江陵一日还",
+      "孤帆一片日边来",
+      "烟花三月下扬州"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-jue",
+    "subject": "语文",
+    "stem": "“泥融飞燕子”的下一句是？",
+    "choices": [
+      "沙暖睡鸳鸯",
+      "春风花草香",
+      "一行白鹭上青天",
+      "自在娇莺恰恰啼"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-hui",
+    "subject": "语文",
+    "stem": "“竹外桃花三两枝”的下一句是？",
+    "choices": [
+      "春江水暖鸭先知",
+      "正是河豚欲上时",
+      "蒌蒿满地芦芽短",
+      "小荷才露尖尖角"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-san",
+    "subject": "语文",
+    "stem": "“绿阴不减来时路”的下一句是？",
+    "choices": [
+      "添得黄鹂四五声",
+      "小溪泛尽却山行",
+      "梅子黄时日日晴",
+      "飞入菜花无处寻"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-yi",
+    "subject": "语文",
+    "stem": "“日出江花红胜火”的下一句是？",
+    "choices": [
+      "春来江水绿如蓝",
+      "风景旧曾谙",
+      "能不忆江南",
+      "浅草才能没马蹄"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-jiu",
+    "subject": "语文",
+    "stem": "“遥知兄弟登高处”的下一句是？",
+    "choices": [
+      "遍插茱萸少一人",
+      "每逢佳节倍思亲",
+      "独在异乡为异客",
+      "西出阳关无故人"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-jiu-day",
+    "subject": "语文",
+    "stem": "“遥知兄弟登高处，遍插茱萸少一人”写的节日是？",
+    "choices": [
+      "重阳",
+      "清明",
+      "中秋",
+      "端午"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-qing",
+    "subject": "语文",
+    "stem": "“借问酒家何处有”的下一句是？",
+    "choices": [
+      "牧童遥指杏花村",
+      "路上行人欲断魂",
+      "清明时节雨纷纷",
+      "春风又绿江南岸"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-mu-who",
+    "subject": "语文",
+    "stem": "“露似真珠月似弓”的作者是？",
+    "choices": [
+      "白居易",
+      "李白",
+      "杜甫",
+      "苏轼"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-lin",
+    "subject": "语文",
+    "stem": "“不识庐山真面目”的下一句是？",
+    "choices": [
+      "只缘身在此山中",
+      "远近高低各不同",
+      "横看成岭侧成峰",
+      "自缘身在最高层"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-xue",
+    "subject": "语文",
+    "stem": "“梅须逊雪三分白”的下一句是？",
+    "choices": [
+      "雪却输梅一段香",
+      "为有暗香来",
+      "凌寒独自开",
+      "只有香如故"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-chu",
+    "subject": "语文",
+    "stem": "“但使龙城飞将在”的下一句是？",
+    "choices": [
+      "不教胡马度阴山",
+      "万里长征人未还",
+      "春风不度玉门关",
+      "大雪满弓刀"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-chu-who",
+    "subject": "语文",
+    "stem": "《出塞》（秦时明月汉时关）的作者是？",
+    "choices": [
+      "王昌龄",
+      "王之涣",
+      "王翰",
+      "王维"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-liang",
+    "subject": "语文",
+    "stem": "“羌笛何须怨杨柳”的下一句是？",
+    "choices": [
+      "春风不度玉门关",
+      "一片孤城万仞山",
+      "西出阳关无故人",
+      "欲饮琵琶马上催"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-xia",
+    "subject": "语文",
+    "stem": "“生当作人杰”的下一句是？",
+    "choices": [
+      "死亦为鬼雄",
+      "不肯过江东",
+      "至今思项羽",
+      "留取丹心照汗青"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-xia-who",
+    "subject": "语文",
+    "stem": "“生当作人杰，死亦为鬼雄”的作者是？",
+    "choices": [
+      "李清照",
+      "李白",
+      "李绅",
+      "李商隐"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-su",
+    "subject": "语文",
+    "stem": "“儿童急走追黄蝶”的下一句是？",
+    "choices": [
+      "飞入菜花无处寻",
+      "忙趁东风放纸鸢",
+      "夜深篱落一灯明",
+      "溪头卧剥莲蓬"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-tianyuan",
+    "subject": "语文",
+    "stem": "“童孙未解供耕织”的下一句是？",
+    "choices": [
+      "也傍桑阴学种瓜",
+      "村庄儿女各当家",
+      "昼出耘田夜绩麻",
+      "才了蚕桑又插田"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-cun",
+    "subject": "语文",
+    "stem": "“最喜小儿亡赖”的下一句是？",
+    "choices": [
+      "溪头卧剥莲蓬",
+      "飞入菜花无处寻",
+      "儿童散学归来早",
+      "忙趁东风放纸鸢"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-cun-mean",
+    "subject": "语文",
+    "stem": "“最喜小儿亡赖”里的“亡赖”是指？",
+    "choices": [
+      "顽皮",
+      "坏人",
+      "偷懒",
+      "哭泣"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-mei",
+    "subject": "语文",
+    "stem": "“待到山花烂漫时”的下一句是？",
+    "choices": [
+      "她在丛中笑",
+      "只有香如故",
+      "凌寒独自开",
+      "为有暗香来"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-hua",
+    "subject": "语文",
+    "stem": "“留连戏蝶时时舞”的下一句是？",
+    "choices": [
+      "自在娇莺恰恰啼",
+      "千朵万朵压枝低",
+      "黄四娘家花满蹊",
+      "两个黄鹂鸣翠柳"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-feng",
+    "subject": "语文",
+    "stem": "“采得百花成蜜后”的下一句是？",
+    "choices": [
+      "为谁辛苦为谁甜",
+      "无限风光尽被占",
+      "不论平地与山尖",
+      "汗滴禾下土"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-jing",
+    "subject": "语文",
+    "stem": "“相看两不厌”的下一句是？",
+    "choices": [
+      "只有敬亭山",
+      "孤云独去闲",
+      "众鸟高飞尽",
+      "对影成三人"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-bing",
+    "subject": "语文",
+    "stem": "“一片冰心在玉壶”里的“冰心”是指？",
+    "choices": [
+      "纯洁的心",
+      "寒冷的心",
+      "伤心",
+      "一块冰"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-sai",
+    "subject": "语文",
+    "stem": "“欲将轻骑逐”的下一句是？",
+    "choices": [
+      "大雪满弓刀",
+      "单于夜遁逃",
+      "月黑雁飞高",
+      "不教胡马度阴山"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-mo",
+    "subject": "语文",
+    "stem": "“不要人夸好颜色”的下一句是？",
+    "choices": [
+      "只留清气满乾坤",
+      "凌寒独自开",
+      "她在丛中笑",
+      "为有暗香来"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-you",
+    "subject": "语文",
+    "stem": "“谁言寸草心”的下一句是？",
+    "choices": [
+      "报得三春晖",
+      "游子身上衣",
+      "临行密密缝",
+      "意恐迟迟归"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-you-mean",
+    "subject": "语文",
+    "stem": "“谁言寸草心，报得三春晖”主要表达？",
+    "choices": [
+      "对母亲的爱",
+      "对春天的喜欢",
+      "对小草的研究",
+      "对阳光的描写"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-biyu",
+    "subject": "语文",
+    "stem": "下面哪一句是比喻句？",
+    "choices": [
+      "小河像一条丝带",
+      "小河很长",
+      "小河向东流",
+      "小河里有鱼"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-fan",
+    "subject": "语文",
+    "stem": "“这难道不是你的书吗？”实际是说？",
+    "choices": [
+      "这是你的书",
+      "这不是你的书",
+      "谁的书不知道",
+      "这里没有书"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-book",
+    "subject": "语文",
+    "stem": "书名号通常用来标示？",
+    "choices": [
+      "书名和篇名",
+      "人名",
+      "地名",
+      "时间"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-shou",
+    "subject": "语文",
+    "stem": "“守株待兔”主要是说？",
+    "choices": [
+      "想不劳而获",
+      "做事很勤快",
+      "要爱护兔子",
+      "种树的方法"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-wang",
+    "subject": "语文",
+    "stem": "“亡羊补牢”主要是说？",
+    "choices": [
+      "及时补救还来得及",
+      "羊丢了就不管",
+      "羊圈要拆掉",
+      "再丢一只也没关系"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-yan",
+    "subject": "语文",
+    "stem": "“掩耳盗铃”主要是说？",
+    "choices": [
+      "自己骗自己",
+      "耳朵不好",
+      "这个人很聪明",
+      "他喜欢音乐"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-she",
+    "subject": "语文",
+    "stem": "“画蛇添足”主要是说？",
+    "choices": [
+      "多此一举",
+      "画得很像",
+      "做事很仔细",
+      "蛇本来有脚"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-well",
+    "subject": "语文",
+    "stem": "“井底之蛙”主要是说？",
+    "choices": [
+      "见识短浅",
+      "很会游泳",
+      "住在井里更安全",
+      "眼睛特别亮"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-hu",
+    "subject": "语文",
+    "stem": "“狐假虎威”主要是说？",
+    "choices": [
+      "借别人的威风",
+      "狐狸比老虎强",
+      "老虎害怕狐狸",
+      "动物都是朋友"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-ke",
+    "subject": "语文",
+    "stem": "“刻舟求剑”主要是说？",
+    "choices": [
+      "不知变化还用老办法",
+      "很爱惜宝剑",
+      "很会划船",
+      "做记号一定有用"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-mao",
+    "subject": "语文",
+    "stem": "“自相矛盾”主要是说？",
+    "choices": [
+      "自己的说法互相打架",
+      "武器很锋利",
+      "很会打仗",
+      "说话声音大"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "zh-lan",
+    "subject": "语文",
+    "stem": "“滥竽充数”主要是说？",
+    "choices": [
+      "不会却混在行家里面",
+      "很会吹竽",
+      "人越多越好听",
+      "音乐都很好听"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-goes",
+    "subject": "英语",
+    "stem": "He ____ to school every day.",
+    "choices": [
+      "goes",
+      "go",
+      "going",
+      "gone"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-are",
+    "subject": "英语",
+    "stem": "There ____ two birds in the tree.",
+    "choices": [
+      "are",
+      "is",
+      "am",
+      "be"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-is",
+    "subject": "英语",
+    "stem": "There ____ some milk in the glass.",
+    "choices": [
+      "is",
+      "are",
+      "am",
+      "be"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-do",
+    "subject": "英语",
+    "stem": "____ you like pandas? — Yes, I do.",
+    "choices": [
+      "Do",
+      "Does",
+      "Are",
+      "Is"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-has",
+    "subject": "英语",
+    "stem": "She ____ a new bag.",
+    "choices": [
+      "has",
+      "have",
+      "having",
+      "is"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-day",
+    "subject": "英语",
+    "stem": "What ____ is it? — It's Monday.",
+    "choices": [
+      "day",
+      "time",
+      "weather",
+      "color"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-half",
+    "subject": "英语",
+    "stem": "7:30 也可以说 half ____ seven.",
+    "choices": [
+      "past",
+      "to",
+      "on",
+      "at"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-umb",
+    "subject": "英语",
+    "stem": "It's raining. Take an ____.",
+    "choices": [
+      "umbrella",
+      "ice",
+      "fan",
+      "sunglasses"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-on",
+    "subject": "英语",
+    "stem": "We have PE ____ Friday.",
+    "choices": [
+      "on",
+      "in",
+      "at",
+      "to"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-whose",
+    "subject": "英语",
+    "stem": "Whose book is this? — It's ____.",
+    "choices": [
+      "Amy's",
+      "Amy",
+      "she",
+      "her"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-lib",
+    "subject": "英语",
+    "stem": "library 的意思是？",
+    "choices": [
+      "图书馆",
+      "操场",
+      "教室",
+      "厨房"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-play",
+    "subject": "英语",
+    "stem": "playground 的意思是？",
+    "choices": [
+      "操场",
+      "图书馆",
+      "医院",
+      "商店"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-thu",
+    "subject": "英语",
+    "stem": "Thursday 是星期几？",
+    "choices": [
+      "星期四",
+      "星期二",
+      "星期天",
+      "星期五"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-aug",
+    "subject": "英语",
+    "stem": "August 是几月？",
+    "choices": [
+      "八月",
+      "四月",
+      "十月",
+      "十二月"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-child",
+    "subject": "英语",
+    "stem": "one child, two ____.",
+    "choices": [
+      "children",
+      "childs",
+      "childes",
+      "child"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-sheep",
+    "subject": "英语",
+    "stem": "three ____ are eating grass.",
+    "choices": [
+      "sheep",
+      "sheeps",
+      "sheepes",
+      "sheepz"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-late",
+    "subject": "英语",
+    "stem": "early 的反义词是？",
+    "choices": [
+      "late",
+      "fast",
+      "soon",
+      "first"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-cheap",
+    "subject": "英语",
+    "stem": "expensive 的反义词是？",
+    "choices": [
+      "cheap",
+      "poor",
+      "small",
+      "little"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-save",
+    "subject": "英语",
+    "stem": "We should ____ water.",
+    "choices": [
+      "save",
+      "waste",
+      "dirty",
+      "spill"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-likes",
+    "subject": "英语",
+    "stem": "下面哪一句是对的？",
+    "choices": [
+      "She likes cats.",
+      "She like cats.",
+      "She liking cats.",
+      "She to like cats."
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-can",
+    "subject": "英语",
+    "stem": "Can you swim? — ____, I can.",
+    "choices": [
+      "Yes",
+      "No",
+      "Not",
+      "Don't"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-hosp",
+    "subject": "英语",
+    "stem": "She is a doctor. She works in a ____.",
+    "choices": [
+      "hospital",
+      "library",
+      "farm",
+      "museum"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-eyes",
+    "subject": "英语",
+    "stem": "We see with our ____.",
+    "choices": [
+      "eyes",
+      "ears",
+      "nose",
+      "hands"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-ears",
+    "subject": "英语",
+    "stem": "We hear with our ____.",
+    "choices": [
+      "ears",
+      "eyes",
+      "mouth",
+      "feet"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-read",
+    "subject": "英语",
+    "stem": "Tom gets up at 6:30. He has breakfast at 7:00. What time does he get up?",
+    "choices": [
+      "6:30",
+      "7:00",
+      "6:00",
+      "7:30"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-spring",
+    "subject": "英语",
+    "stem": "Spring comes ____ summer.",
+    "choices": [
+      "before",
+      "after",
+      "under",
+      "between"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-cold",
+    "subject": "英语",
+    "stem": "I have a cold. 这句话是说？",
+    "choices": [
+      "我感冒了",
+      "我觉得冷",
+      "我有一件衣服",
+      "我在喝冷水"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-sunny",
+    "subject": "英语",
+    "stem": "晴天用英语最合适的是？",
+    "choices": [
+      "It's sunny.",
+      "It's rainy.",
+      "It's snowy.",
+      "It's windy."
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-pe",
+    "subject": "英语",
+    "stem": "PE 的意思是？",
+    "choices": [
+      "体育",
+      "数学",
+      "音乐",
+      "美术"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "en-break",
+    "subject": "英语",
+    "stem": "I have ____ at 7:00 in the morning.",
+    "choices": [
+      "breakfast",
+      "lunch",
+      "dinner",
+      "supper"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-root",
+    "subject": "科学",
+    "stem": "植物的根主要用来？",
+    "choices": [
+      "吸收水分",
+      "开花",
+      "制造氧气",
+      "结果"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-leaf",
+    "subject": "科学",
+    "stem": "植物制造养料，主要靠？",
+    "choices": [
+      "叶子",
+      "根",
+      "花瓣",
+      "果实"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-seed",
+    "subject": "科学",
+    "stem": "种子发芽，一般需要？",
+    "choices": [
+      "水、空气和适宜温度",
+      "只要一直晒太阳",
+      "只要埋进干土",
+      "一直泡在开水里"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-whale",
+    "subject": "科学",
+    "stem": "鲸是哪一类动物？",
+    "choices": [
+      "哺乳动物",
+      "鱼类",
+      "两栖动物",
+      "爬行动物"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-bat",
+    "subject": "科学",
+    "stem": "蝙蝠是哪一类动物？",
+    "choices": [
+      "哺乳动物",
+      "鸟类",
+      "昆虫",
+      "鱼类"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-penguin",
+    "subject": "科学",
+    "stem": "企鹅是哪一类动物？",
+    "choices": [
+      "鸟类",
+      "鱼类",
+      "哺乳动物",
+      "两栖动物"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-spider",
+    "subject": "科学",
+    "stem": "蜘蛛有几对足？",
+    "choices": [
+      "四对",
+      "三对",
+      "两对",
+      "五对"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-insect",
+    "subject": "科学",
+    "stem": "昆虫有几对足？",
+    "choices": [
+      "三对",
+      "四对",
+      "两对",
+      "一对"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-frog",
+    "subject": "科学",
+    "stem": "青蛙属于？",
+    "choices": [
+      "两栖动物",
+      "爬行动物",
+      "鱼类",
+      "鸟类"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-gill",
+    "subject": "科学",
+    "stem": "鱼主要用什么呼吸？",
+    "choices": [
+      "鳃",
+      "肺",
+      "皮肤",
+      "鼻子"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-melt",
+    "subject": "科学",
+    "stem": "冰变成水，这是？",
+    "choices": [
+      "融化",
+      "凝固",
+      "蒸发",
+      "沸腾"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-freeze",
+    "subject": "科学",
+    "stem": "水变成冰，这是？",
+    "choices": [
+      "凝固",
+      "融化",
+      "蒸发",
+      "升华"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-dry",
+    "subject": "科学",
+    "stem": "湿衣服慢慢变干，水主要变成了？",
+    "choices": [
+      "水蒸气",
+      "冰",
+      "霜",
+      "石头"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-magnet",
+    "subject": "科学",
+    "stem": "磁铁最容易吸引下面哪一种？",
+    "choices": [
+      "铁钉",
+      "木块",
+      "塑料",
+      "纸片"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-pole",
+    "subject": "科学",
+    "stem": "磁铁的同极靠近时会？",
+    "choices": [
+      "互相推开",
+      "互相吸引",
+      "没有变化",
+      "粘成一块"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-compass",
+    "subject": "科学",
+    "stem": "指南针静止时，大致指向？",
+    "choices": [
+      "南北",
+      "东西",
+      "东南",
+      "没有固定方向"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-sound",
+    "subject": "科学",
+    "stem": "声音是怎样产生的？",
+    "choices": [
+      "物体振动",
+      "物体发光",
+      "物体导电",
+      "物体留下影子"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-switch",
+    "subject": "科学",
+    "stem": "电路里的开关断开，小灯泡会？",
+    "choices": [
+      "不亮",
+      "更亮",
+      "一直闪",
+      "变成电池"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-wire",
+    "subject": "科学",
+    "stem": "下面哪一种更容易导电？",
+    "choices": [
+      "铜丝",
+      "橡皮",
+      "塑料尺",
+      "干木棒"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-sun",
+    "subject": "科学",
+    "stem": "太阳是？",
+    "choices": [
+      "自己发光发热的恒星",
+      "反射月光的行星",
+      "不会发热的卫星",
+      "一块会发光的云"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-moon",
+    "subject": "科学",
+    "stem": "我们看见的月光，主要是？",
+    "choices": [
+      "反射的太阳光",
+      "月亮自己发出的光",
+      "地球发出的光",
+      "星星照在月亮上"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-silk",
+    "subject": "科学",
+    "stem": "蚕的幼虫之后，先变成？",
+    "choices": [
+      "蛹",
+      "卵",
+      "蝌蚪",
+      "成虫"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-tadpole",
+    "subject": "科学",
+    "stem": "蝌蚪长大以后变成？",
+    "choices": [
+      "青蛙",
+      "鱼",
+      "蛇",
+      "鸟"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-lung",
+    "subject": "科学",
+    "stem": "人呼吸的主要器官是？",
+    "choices": [
+      "肺",
+      "胃",
+      "心脏",
+      "肝脏"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-heart",
+    "subject": "科学",
+    "stem": "把血液送到全身，主要靠？",
+    "choices": [
+      "心脏",
+      "肺",
+      "胃",
+      "皮肤"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-mouth",
+    "subject": "科学",
+    "stem": "吃进去的食物，最先进入？",
+    "choices": [
+      "口腔",
+      "胃",
+      "小肠",
+      "大肠"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-tooth",
+    "subject": "科学",
+    "stem": "哪种做法更利于保护牙齿？",
+    "choices": [
+      "少吃糖并刷牙",
+      "天天喝汽水",
+      "用牙咬瓶盖",
+      "从不刷牙"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-sea",
+    "subject": "科学",
+    "stem": "地球上的水，大部分是？",
+    "choices": [
+      "海水",
+      "河水",
+      "湖水",
+      "雨水"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-spin",
+    "subject": "科学",
+    "stem": "白天和黑夜交替，主要是因为地球在？",
+    "choices": [
+      "自转",
+      "公转",
+      "静止不动",
+      "越变越大"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-green",
+    "subject": "科学",
+    "stem": "许多叶子是绿色的，因为含有？",
+    "choices": [
+      "叶绿素",
+      "白糖",
+      "淀粉",
+      "盐"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-bee",
+    "subject": "科学",
+    "stem": "蜜蜂采蜜时，常常帮植物？",
+    "choices": [
+      "传播花粉",
+      "浇水",
+      "松土",
+      "剪枝"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-solid",
+    "subject": "科学",
+    "stem": "下面哪一种是固体？",
+    "choices": [
+      "冰块",
+      "水蒸气",
+      "空气",
+      "雨水"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-rust",
+    "subject": "科学",
+    "stem": "潮湿的地方，铁更容易？",
+    "choices": [
+      "生锈",
+      "变成木头",
+      "自己发光",
+      "变成塑料"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-tap",
+    "subject": "科学",
+    "stem": "怎样做更节约用水？",
+    "choices": [
+      "用完关紧水龙头",
+      "让水一直流",
+      "用饮用水冲很久",
+      "水龙头坏了不管"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-rainbow",
+    "subject": "科学",
+    "stem": "彩虹通常有几种颜色？",
+    "choices": [
+      "七种",
+      "三种",
+      "五种",
+      "十种"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-fruit",
+    "subject": "科学",
+    "stem": "下面哪个是果实？",
+    "choices": [
+      "苹果",
+      "白菜叶",
+      "胡萝卜",
+      "土豆"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-flower",
+    "subject": "科学",
+    "stem": "向日葵的花盘，白天大多朝向？",
+    "choices": [
+      "太阳",
+      "地面",
+      "月亮",
+      "北方的墙"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-dog",
+    "subject": "科学",
+    "stem": "下面哪种动物用肺呼吸？",
+    "choices": [
+      "狗",
+      "金鱼",
+      "蝌蚪",
+      "虾"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-mammal",
+    "subject": "科学",
+    "stem": "猫和牛都属于？",
+    "choices": [
+      "哺乳动物",
+      "鸟类",
+      "昆虫",
+      "鱼类"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-wind",
+    "subject": "科学",
+    "stem": "风是空气在？",
+    "choices": [
+      "流动",
+      "结冰",
+      "发光",
+      "消失"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "sc-shadow",
+    "subject": "科学",
+    "stem": "影子的形成需要？",
+    "choices": [
+      "光和不透明的物体",
+      "只有水",
+      "只有声音",
+      "完全黑暗"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-zebra",
+    "subject": "常识",
+    "stem": "过马路应该走？",
+    "choices": [
+      "斑马线",
+      "马路中间随便穿",
+      "翻越护栏",
+      "车辆正后方"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-red",
+    "subject": "常识",
+    "stem": "交通信号里，红灯表示？",
+    "choices": [
+      "停止",
+      "可以快跑通过",
+      "可以在路上玩",
+      "所有车都必须左转"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-stranger",
+    "subject": "常识",
+    "stem": "陌生人让你跟他走，应该？",
+    "choices": [
+      "拒绝并告诉家人",
+      "马上跟着走",
+      "答应保密",
+      "自己跟去看看"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-hand",
+    "subject": "常识",
+    "stem": "吃饭前应该先？",
+    "choices": [
+      "洗手",
+      "吃一块糖",
+      "看完电视",
+      "在屋里跑一圈"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-fever",
+    "subject": "常识",
+    "stem": "发烧了，首先应该？",
+    "choices": [
+      "告诉家长",
+      "自己吃很多药",
+      "马上去游泳",
+      "不吃饭继续硬撑"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "cs-fire",
+    "subject": "常识",
+    "stem": "发现着火了，首先应该？",
+    "choices": [
+      "尽快离开并告诉大人",
+      "回去拿玩具",
+      "躲进衣柜",
+      "打开所有门窗围观"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-right",
+    "subject": "数学",
+    "stem": "直角是多少度？",
+    "choices": [
+      "90",
+      "180",
+      "45",
+      "360"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-year",
+    "subject": "数学",
+    "stem": "平年一年有多少天？",
+    "choices": [
+      "365",
+      "366",
+      "360",
+      "364"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-feb",
+    "subject": "数学",
+    "stem": "平年的二月有多少天？",
+    "choices": [
+      "28",
+      "29",
+      "30",
+      "31"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-hour",
+    "subject": "数学",
+    "stem": "1 小时等于多少分钟？",
+    "choices": [
+      "60",
+      "100",
+      "24",
+      "12"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-min",
+    "subject": "数学",
+    "stem": "1 分钟等于多少秒？",
+    "choices": [
+      "60",
+      "100",
+      "30",
+      "10"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-ton",
+    "subject": "数学",
+    "stem": "1 吨等于多少千克？",
+    "choices": [
+      "1000",
+      "100",
+      "10",
+      "500"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-kg",
+    "subject": "数学",
+    "stem": "1 千克等于多少克？",
+    "choices": [
+      "1000",
+      "100",
+      "10",
+      "60"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-km",
+    "subject": "数学",
+    "stem": "1 千米等于多少米？",
+    "choices": [
+      "1000",
+      "100",
+      "10",
+      "500"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-tri",
+    "subject": "数学",
+    "stem": "三角形三个内角的和是多少度？",
+    "choices": [
+      "180",
+      "90",
+      "360",
+      "100"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-area",
+    "subject": "数学",
+    "stem": "长方形的面积等于？",
+    "choices": [
+      "长×宽",
+      "长+宽",
+      "（长+宽）×2",
+      "长÷宽"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-fence",
+    "subject": "数学",
+    "stem": "给花坛围一圈篱笆，应该先算？",
+    "choices": [
+      "周长",
+      "面积",
+      "体积",
+      "角度"
+    ],
+    "answer": 0,
+    "fixed": true
+  },
+  {
+    "id": "mk-zero",
+    "subject": "数学",
+    "stem": "0 乘任何数，结果是？",
+    "choices": [
+      "0",
+      "1",
+      "原来那个数",
+      "10"
+    ],
+    "answer": 0,
+    "fixed": true
+  }
+]

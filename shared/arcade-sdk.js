@@ -28,13 +28,42 @@ function authHeaders(session) {
   };
 }
 
-export async function fetchAuthChallenge() {
-  const res = await fetch("/api/auth", { cache: "no-store" });
-  const data = await res.json();
-  if (!res.ok || !data.ok) {
-    throw new Error(data.error || "验证题加载失败");
+async function readJson(res) {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (isLocal && text.trimStart().startsWith("<")) {
+      throw new Error("后端接口未启动，请运行 npm run preview:cf 后访问 8788 端口");
+    }
+    if (!res.ok) {
+      throw new Error(`服务暂时不可用（${res.status}），请稍后再试`);
+    }
+    throw new Error("服务器返回异常，请稍后再试");
   }
-  return data;
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export async function fetchAuthChallenge() {
+  let lastError;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch("/api/auth", { cache: "no-store" });
+      const data = await readJson(res);
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "验证题加载失败");
+      }
+      return data;
+    } catch (err) {
+      lastError = err;
+      if (attempt === 0) await wait(400);
+    }
+  }
+  throw lastError;
 }
 
 export async function authPlayer({
@@ -51,7 +80,7 @@ export async function authPlayer({
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ action, nickname, pin, challengeId, captcha, gameId, initialSave })
   });
-  const data = await res.json();
+  const data = await readJson(res);
   if (!res.ok || !data.ok) {
     const err = new Error(data.error || "操作失败，请稍后重试");
     err.refreshChallenge = !!data.refreshChallenge;
@@ -72,7 +101,7 @@ export async function fetchCloudSave(session, gameId) {
     cache: "no-store",
     headers: authHeaders(session)
   });
-  const data = await res.json();
+  const data = await readJson(res);
   if (!res.ok || !data.ok) {
     throw new Error(data.error || "读取云端存档失败");
   }
@@ -91,7 +120,7 @@ export async function pushCloudSave(session, gameId, saveObj, summary = null, ke
     body: JSON.stringify({ gameId, save: saveObj, summary })
   });
   if (keepalive) return { ok: true };
-  const data = await res.json();
+  const data = await readJson(res);
   if (!res.ok || !data.ok) {
     throw new Error(data.error || "保存云端存档失败");
   }
@@ -104,7 +133,7 @@ export async function fetchLeaderboard(gameId = "") {
   }
   const qs = gameId ? `?gameId=${encodeURIComponent(gameId)}` : "";
   const res = await fetch(`/api/leaderboard${qs}`, { cache: "no-store" });
-  return res.json();
+  return readJson(res);
 }
 
 export async function battleRequest(session, payload) {
@@ -117,7 +146,7 @@ export async function battleRequest(session, payload) {
     },
     body: JSON.stringify(payload)
   });
-  const data = await res.json();
+  const data = await readJson(res);
   if (!res.ok || !data.ok) throw new Error(data.error || "对战失败");
   return data;
 }
@@ -128,7 +157,33 @@ export async function fetchBattle(session, code) {
     cache: "no-store",
     headers: authHeaders(session)
   });
-  const data = await res.json();
+  const data = await readJson(res);
+  if (!res.ok || !data.ok) throw new Error(data.error || "读取房间失败");
+  return data;
+}
+
+export async function chessRequest(session, payload) {
+  if (!session) throw new Error("先登录再对战");
+  const res = await fetch("/api/chess", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      ...authHeaders(session)
+    },
+    body: JSON.stringify(payload)
+  });
+  const data = await readJson(res);
+  if (!res.ok || !data.ok) throw new Error(data.error || "对战失败");
+  return data;
+}
+
+export async function fetchChessMatch(session, code) {
+  if (!session) throw new Error("先登录再对战");
+  const res = await fetch(`/api/chess?code=${encodeURIComponent(code)}`, {
+    cache: "no-store",
+    headers: authHeaders(session)
+  });
+  const data = await readJson(res);
   if (!res.ok || !data.ok) throw new Error(data.error || "读取房间失败");
   return data;
 }

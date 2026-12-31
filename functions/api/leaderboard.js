@@ -1,23 +1,13 @@
 // Cloudflare Pages Function: GET /api/leaderboard?gameId=typing
 // 传入 gameId 返回单个游戏榜；不传则返回全站所有小游戏综合总榜
-
-function jsonResp(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store"
-    }
-  });
-}
+import { jsonResp, parseGameId } from "../../shared/api-utils.js";
 
 export async function onRequestGet({ request, env }) {
   if (!env.DB) {
     return jsonResp({ ok: false, error: "云端数据库未绑定", list: [] }, 503);
   }
 
-  const url = new URL(request.url);
-  const gameId = String(url.searchParams.get("gameId") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+  const gameId = parseGameId(request, "");
 
   try {
     if (gameId) {

@@ -50,6 +50,22 @@ CREATE TABLE IF NOT EXISTS battle_racers (
   PRIMARY KEY (room_code, player_id)
 );
 
+CREATE TABLE IF NOT EXISTS chess_matches (
+  code TEXT PRIMARY KEY,
+  host_id TEXT NOT NULL,
+  host_name TEXT NOT NULL,
+  guest_id TEXT,
+  guest_name TEXT,
+  status TEXT NOT NULL DEFAULT 'waiting',
+  moves_json TEXT NOT NULL DEFAULT '[]',
+  result TEXT NOT NULL DEFAULT '*',
+  winner_id TEXT,
+  end_reason TEXT,
+  resigned_color INTEGER,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS auth_challenges (
   id TEXT PRIMARY KEY,
   answer_hash TEXT NOT NULL,
@@ -63,4 +79,23 @@ CREATE TABLE IF NOT EXISTS auth_attempts (
   locked_until INTEGER NOT NULL DEFAULT 0,
   updated_at INTEGER NOT NULL,
   PRIMARY KEY (ip, nickname_key)
+);
+
+CREATE TABLE IF NOT EXISTS quiz_questions (
+  id TEXT PRIMARY KEY,
+  subject TEXT NOT NULL,
+  stem TEXT NOT NULL,
+  choices_json TEXT NOT NULL,
+  answer INTEGER NOT NULL,
+  enabled INTEGER NOT NULL DEFAULT 1,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_quiz_questions_enabled
+  ON quiz_questions (enabled, subject, sort_order);
+
+CREATE TABLE IF NOT EXISTS quiz_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
 );

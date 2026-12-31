@@ -6,16 +6,33 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "wrangler pages dev public --port 8788",
     "build": "vite build",
     "preview": "vite preview",
     "preview:cf": "vite build && wrangler pages dev dist",
     "db:init:local": "wrangler d1 execute kidarcade-db --local --file=./schema.sql",
-    "db:reset:local": "wrangler d1 execute kidarcade-db --local --command \"DROP TABLE IF EXISTS auth_attempts; DROP TABLE IF EXISTS auth_challenges; DROP TABLE IF EXISTS battle_racers; DROP TABLE IF EXISTS battle_rooms; DROP TABLE IF EXISTS game_saves; DROP TABLE IF EXISTS players;\" && wrangler d1 execute kidarcade-db --local --file=./schema.sql",
+    "db:reset:local": "wrangler d1 execute kidarcade-db --local --command \"DROP TABLE IF EXISTS quiz_meta; DROP TABLE IF EXISTS quiz_questions; DROP TABLE IF EXISTS auth_attempts; DROP TABLE IF EXISTS auth_challenges; DROP TABLE IF EXISTS chess_matches; DROP TABLE IF EXISTS battle_racers; DROP TABLE IF EXISTS battle_rooms; DROP TABLE IF EXISTS game_saves; DROP TABLE IF EXISTS players;\" && wrangler d1 execute kidarcade-db --local --file=./schema.sql",
     "db:init:remote": "wrangler d1 execute kidarcade-db --remote --file=./schema.sql",
     "deploy": "vite build && wrangler pages deploy dist --project-name=kidarcade"
   },
   "devDependencies": {
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/howler": "^2.2.13",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "wrangler": "^3.99.0"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "howler": "^2.2.4",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "vaul": "^1.1.2"
   }
 }
