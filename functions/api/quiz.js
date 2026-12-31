@@ -140,9 +140,8 @@ async function maybeRefresh(env, waitUntil) {
       });
   }
 
-  if (autos === 0) await inflightRefresh;
-  else if (typeof waitUntil === "function") waitUntil(inflightRefresh);
-  else await inflightRefresh;
+  if (typeof waitUntil === "function") waitUntil(inflightRefresh);
+  else if (autos === 0) await inflightRefresh;
 }
 
 async function listEnabled(env) {

@@ -72,6 +72,15 @@ function loadCurrent() {
   }
 }
 
+function createInitialLocalGame(prefs: Prefs) {
+  const saved = loadCurrent();
+  if (saved && !saved.isOver() && saved.history.length && !saved.isOnline()) {
+    return saved;
+  }
+  const color = prefs.lastSide === "b" ? -1 : 1;
+  return new Game(MODE_AI, color, prefs.lastDifficulty || "EASY", Date.now());
+}
+
 function loadRecords() {
   try {
     const arr = JSON.parse(localStorage.getItem(RECORD_KEY) || "[]");
@@ -116,14 +125,17 @@ export default function App() {
   const session = loadCloudSession();
   const playerId = session?.id || "guest";
   const battleCode = String(new URLSearchParams(location.search).get("battle") || "").trim().toUpperCase();
+  const prefsRef = useRef<Prefs>(loadPrefs());
   const boardRef = useRef<ChessBoard | null>(null);
   const gameRef = useRef<any>(null);
+  if (!gameRef.current && !(battleCode && session)) {
+    gameRef.current = createInitialLocalGame(prefsRef.current);
+  }
   const workerRef = useRef<Worker | null>(null);
   const searchSeq = useRef(0);
   const pollTimer = useRef(0);
   const lastQuizId = useRef("");
   const recordedRef = useRef(false);
-  const prefsRef = useRef<Prefs>(loadPrefs());
   const onlineRef = useRef<any>(null);
   const quizRef = useRef<QuizState | null>(null);
   const aiThinkingRef = useRef(false);
@@ -669,6 +681,7 @@ export default function App() {
   }
 
   useEffect(() => {
+    let cancelled = false;
     registerArcadePWA("/sw.js");
     const onVisible = () => {
       if (!document.hidden && onlineRef.current?.code && onlineRef.current?.status !== "finished") {
@@ -676,25 +689,30 @@ export default function App() {
       }
     };
     document.addEventListener("visibilitychange", onVisible);
-    (async () => {
-      await Promise.all([syncProgressFromCloud(), loadQuizBank()]);
-      if (battleCode && !session) {
-        setInviteGate(true);
-        startPlay();
-        return;
-      }
-      if (battleCode && session) {
+
+    // 云端进度和题库放到后台同步，避免阻塞棋盘开局或进房间
+    syncProgressFromCloud();
+    loadQuizBank();
+
+    if (battleCode && session) {
+      (async () => {
         try {
           const data = await chessRequest(session, { action: "join", code: battleCode }).catch(() => fetchChessMatch(session, battleCode));
-          enterOnline(data);
-          return;
+          if (!cancelled) enterOnline(data);
         } catch (err: any) {
+          if (cancelled) return;
           toast.error(err?.message || "进不去这个房间");
+          startPlay();
         }
-      }
-      startPlay();
-    })();
+      })();
+    } else {
+      if (battleCode && !session) setInviteGate(true);
+      attachBoard();
+      maybeAi();
+    }
+
     return () => {
+      cancelled = true;
       document.removeEventListener("visibilitychange", onVisible);
       stopPoll();
       boardRef.current?.destroy();
@@ -712,7 +730,7 @@ export default function App() {
   }, [aiThinking, hintSearching, quiz, tick]);
 
   const statusText = (() => {
-    if (!game) return "对局";
+    if (!game) return battleCode && session ? `正在进入房间 ${battleCode}…` : "对局";
     const inCheck = !game.isOver() && game.e.inCheck(game.e.turn);
     if (game.isOver()) return game.winner === 0 ? `和棋 · ${game.endReason()}` : `${game.winner > 0 ? "白方胜" : "黑方胜"} · ${game.endReason()}`;
     if (game.isOnline() && online?.status === "waiting") return `房间 ${online.code} · 等待好友`;
@@ -774,7 +792,13 @@ export default function App() {
             <span className="streak-badge"><Flame size={13} />{streak} 连胜</span>
           )}
           <span className="mode-badge">
-            {game?.isAi() ? `${game.difficulty.emoji} 人机 · ${game.difficulty.label}` : game?.isOnline() ? `在线 · ${online?.code || ""}` : "双人同屏"}
+            {game?.isAi()
+              ? `${game.difficulty.emoji} 人机 · ${game.difficulty.label}`
+              : game?.isOnline()
+                ? `在线 · ${online?.code || ""}`
+                : !game && battleCode && session
+                  ? `在线 · ${battleCode}`
+                  : "双人同屏"}
           </span>
           <button className="chip icon-chip" onClick={() => setModal({ type: "menu" })}><Menu size={15} /><span>菜单</span></button>
         </div>
