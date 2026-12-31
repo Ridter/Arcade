@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Toaster, toast } from "sonner";
 import {
+  ArrowLeftRight,
   Award,
   CheckSquare,
   Coins,
@@ -15,7 +16,7 @@ import {
   User,
   Volume2
 } from "lucide-react";
-import { battleShareUrl, shareBattleInvite } from "../../shared/share.js";
+import { shareBattleInvite } from "../../shared/share.js";
 import {
   fetchLeaderboard,
   registerArcadePWA
@@ -285,40 +286,117 @@ export default function App() {
           )}
 
           {view && view.phase === "battle" && (
-            <div className="overlay battle-overlay">
-              <div className="battle-panel">
-                <div className="battle-code-label">房间号</div>
-                <div className="battle-code">{view.battle.code}</div>
-                <p className="battle-status">{view.battle.statusText}</p>
-                <div className="battle-racers">
-                  {(view.battle.room?.racers || []).map((r: any) => (
-                    <div className="battle-racer" key={r.id}>{r.nickname}{r.id === view.battle.room.meId ? "（我）" : ""}</div>
-                  ))}
+            view.battle.room?.status === "racing" ? (
+              <div className="overlay battle-countdown-overlay">
+                <div className="battle-countdown-box">
+                  <div className="battle-countdown-role">
+                    {view.battle.myRole === "police" ? "你是警察 · 追上好友！" : `你是小偷 · 跑完 ${view.battle.thiefGoal} 字逃脱！`}
+                  </div>
+                  <div className="battle-countdown-num">{view.battle.countdown > 0 ? view.battle.countdown : "GO!"}</div>
                 </div>
-                {!view.cloudSession && (
-                  <button className="action-btn primary" onClick={() => { setModal("account"); auth.loadCaptcha(); }}>先登录再进入</button>
-                )}
-                {!!view.cloudSession && view.battle.code && (
-                  <>
-                    <input className="share-link" readOnly value={battleShareUrl("typing", view.battle.code)} onFocus={(e) => e.currentTarget.select()} />
-                    <button className="action-btn secondary" onClick={async () => {
-                      const result = await shareBattleInvite("typing", view.battle.code);
-                      if (result === "copied") toast.success("邀请链接已复制");
-                      else if (result === "failed") toast.error("复制失败，请长按上面的链接发给好友");
-                    }}><Share2 size={15} />分享链接</button>
-                  </>
-                )}
-                {view.battle.room?.hostId === view.battle.room?.meId && view.battle.room?.guestId && view.battle.room?.status === "waiting" && (
-                  <button className="action-btn primary" onClick={() => engine?.startBattle()}>开始比赛</button>
-                )}
               </div>
-            </div>
+            ) : (
+              <div className="overlay battle-overlay">
+                <div className="battle-panel">
+                  {(() => {
+                    const room = view.battle.room;
+                    const isHost = !!room && room.hostId === room.meId;
+                    const hasGuest = !!room?.guestId;
+                    const courseObj = COURSES.find((c) => c.id === (room?.courseId || 1));
+                    const policeRacer = (room?.racers || []).find((r: any) => r.role === "police");
+                    const thiefRacer = (room?.racers || []).find((r: any) => r.role === "thief");
+                    const hostCallout = room?.hostRole === "thief" ? "快来抓我！" : "我来抓你！";
+
+                    if (!view.cloudSession) {
+                      return (
+                        <>
+                          <div className="battle-code-label">追捕房间 · {view.battle.code}</div>
+                          <h2 className="battle-title">好友喊你来追捕！</h2>
+                          <p className="battle-status">{view.battle.statusText}</p>
+                          <button className="action-btn primary" onClick={() => { setModal("account"); auth.loadCaptcha(); }}>先登录再进入</button>
+                          <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>返回大厅</button>
+                        </>
+                      );
+                    }
+
+                    if (!hasGuest) {
+                      return (
+                        <>
+                          <div className="battle-code-label">房间号 · {courseObj ? `${courseObj.id} ${courseObj.name}` : "键盘追捕"}</div>
+                          <div className="battle-code">{view.battle.code}</div>
+                          <div className="battle-callout">{hostCallout}</div>
+                          <p className="battle-status">
+                            {view.battle.myRole === "police"
+                              ? "你当警察，发链接叫好友来当小偷"
+                              : "你当小偷先跑 10 字，发链接叫好友来抓你"}
+                          </p>
+                          <button className="action-btn primary" onClick={async () => {
+                            const result = await shareBattleInvite("typing", view.battle.code);
+                            if (result === "copied") toast.success("邀请链接已复制，发给好友吧");
+                            else if (result === "failed") toast.error("复制失败，可以把房间号 " + view.battle.code + " 发给好友");
+                          }}><Share2 size={15} />复制邀请链接</button>
+                          <div className="battle-btn-row">
+                            {isHost && (
+                              <button className="action-btn secondary" onClick={() => engine?.swapBattleRole()}>
+                                <ArrowLeftRight size={14} />换个身份
+                              </button>
+                            )}
+                            <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>退出房间</button>
+                          </div>
+                        </>
+                      );
+                    }
+
+                    return (
+                      <>
+                        <div className="battle-code-label">房间 {view.battle.code} · {courseObj ? `${courseObj.id} ${courseObj.name}` : "键盘追捕"}</div>
+                        <h2 className="battle-title">准备一追一抓！</h2>
+                        <div className="battle-vs">
+                          <div className={`battle-side police ${policeRacer?.id === room?.meId ? "me" : ""}`}>
+                            <span className="battle-role-tag">警察 · 追击</span>
+                            <strong>{policeRacer?.nickname || "等待中"}</strong>
+                            <span className="battle-side-tip">{policeRacer?.id === room?.meId ? "（我）追平即抓获" : "从起点追击"}</span>
+                          </div>
+                          <div className="battle-vs-badge">VS</div>
+                          <div className={`battle-side thief ${thiefRacer?.id === room?.meId ? "me" : ""}`}>
+                            <span className="battle-role-tag">小偷 · 逃跑</span>
+                            <strong>{thiefRacer?.nickname || "等待中"}</strong>
+                            <span className="battle-side-tip">{thiefRacer?.id === room?.meId ? `（我）先跑 ${view.battle.chaseLead} 字` : `先跑 ${view.battle.chaseLead} 字`}</span>
+                          </div>
+                        </div>
+                        <p className="battle-status">{view.battle.statusText}</p>
+                        {isHost ? (
+                          <>
+                            <button className="action-btn primary" onClick={() => engine?.startBattle()}>开始追捕！</button>
+                            <div className="battle-btn-row">
+                              <button className="action-btn secondary" onClick={() => engine?.swapBattleRole()}>
+                                <ArrowLeftRight size={14} />互换角色
+                              </button>
+                              <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>退出房间</button>
+                            </div>
+                          </>
+                        ) : (
+                          <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>退出房间</button>
+                        )}
+                      </>
+                    );
+                  })()}
+                </div>
+              </div>
+            )
           )}
 
           {view && playing && view.battle.active && (
             <div className="battle-hud">
-              <div className="battle-hud-me">我 <span>{view.battle.meProgress}%</span></div>
-              <div className="battle-hud-foe"><span>{view.battle.foeName}</span> <span>{view.battle.foeProgress}%</span></div>
+              <div className={`battle-hud-pill police ${view.battle.myRole === "police" ? "me" : ""}`}>
+                警 · {view.battle.policeName} <span>{view.battle.policeIdx}</span>
+              </div>
+              <div className={`battle-hud-gap ${view.battle.gap <= 4 ? "danger" : ""}`}>
+                {view.battle.gap <= 3 ? `只差 ${view.battle.gap} 字！` : `相距 ${view.battle.gap} 字`}
+              </div>
+              <div className={`battle-hud-pill thief ${view.battle.myRole === "thief" ? "me" : ""}`}>
+                偷 · {view.battle.thiefName} <span>剩 {view.battle.thiefLeft} 字</span>
+              </div>
             </div>
           )}
 
@@ -336,12 +414,29 @@ export default function App() {
                   <div className="r-item"><span>最高连击</span><strong>{view.ui.result.combo}</strong></div>
                   <div className="r-item"><span>耗时</span><strong>{view.ui.result.sec} 秒</strong></div>
                 </div>
-                <div className="result-actions">
-                  <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>换一关</button>
-                  <button className="action-btn shop-go" onClick={() => setModal("shop")}>换装备</button>
-                  {!view.battle.active && <button className="action-btn primary" onClick={() => engine?.retry()}>再来一局</button>}
-                  {view.ui.result.hasNext && <button className="action-btn go" onClick={() => engine?.nextCourse()}>下一关</button>}
-                </div>
+                {view.battle.active ? (
+                  <>
+                    {view.battle.room?.hostId !== view.battle.room?.meId && (
+                      <p className="battle-wait-next">等房主点击下一局，不用退房间哦</p>
+                    )}
+                    <div className="result-actions">
+                      {view.battle.room?.hostId === view.battle.room?.meId && (
+                        <>
+                          <button className="action-btn primary" onClick={() => engine?.rematchBattle(true)}>攻守互换 · 再来一局</button>
+                          <button className="action-btn go" onClick={() => engine?.rematchBattle(false)}>再追一局</button>
+                        </>
+                      )}
+                      <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>退出房间</button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="result-actions">
+                    <button className="action-btn secondary" onClick={() => engine?.backToMenu()}>换一关</button>
+                    <button className="action-btn shop-go" onClick={() => setModal("shop")}>换装备</button>
+                    <button className="action-btn primary" onClick={() => engine?.retry()}>再来一局</button>
+                    {view.ui.result.hasNext && <button className="action-btn go" onClick={() => engine?.nextCourse()}>下一关</button>}
+                  </div>
+                )}
               </motion.div>
             </div>
           )}

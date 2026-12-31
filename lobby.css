@@ -256,6 +256,43 @@ html, body {
   font-weight: 800;
 }
 
+.role-pick-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.role-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.08s ease, background 0.12s ease, box-shadow 0.08s ease;
+}
+
+.role-pick-btn strong {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.role-pick-btn span {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.role-pick-btn.active {
+  background: #fef08a;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
 .captcha-row {
   display: flex;
   align-items: center;

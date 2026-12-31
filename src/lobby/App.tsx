@@ -34,6 +34,7 @@ export default function App() {
   const [battleMsg, setBattleMsg] = useState("");
   const [battleOk, setBattleOk] = useState(false);
   const [courseId, setCourseId] = useState("1");
+  const [hostRole, setHostRole] = useState<"police" | "thief">("police");
   const [roomCode, setRoomCode] = useState("");
   const [lbRows, setLbRows] = useState<LeaderRow[] | null>(null);
   const [lbError, setLbError] = useState("正在读取排行榜...");
@@ -149,7 +150,8 @@ export default function App() {
         : await battleRequest(session, {
             action: "create",
             courseId: Number(courseId) || 1,
-            speedKey: "easy"
+            speedKey: "easy",
+            hostRole
           });
       goBattle(data.code);
     } catch (err) {
@@ -365,20 +367,43 @@ export default function App() {
                 {battleMode === "create" ? (
                   <div className="form-stack">
                     {battleGame !== "chess" && (
-                      <label className="field">
-                        <span>练习关卡</span>
-                        <select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
-                          <option value="1">1 基准键</option>
-                          <option value="2">2 上排</option>
-                          <option value="3">3 下排</option>
-                          <option value="4">4 字母</option>
-                          <option value="5">5 单词</option>
-                          <option value="6">6 句子</option>
-                          <option value="7">7 数字</option>
-                          <option value="8">8 符号</option>
-                          <option value="9">9 组合键</option>
-                        </select>
-                      </label>
+                      <>
+                        <div className="field">
+                          <span>选你的身份</span>
+                          <div className="role-pick-row">
+                            <button
+                              type="button"
+                              className={`role-pick-btn ${hostRole === "police" ? "active" : ""}`}
+                              onClick={() => setHostRole("police")}
+                            >
+                              <strong>我来抓你！</strong>
+                              <span>当警察 · 追好友</span>
+                            </button>
+                            <button
+                              type="button"
+                              className={`role-pick-btn ${hostRole === "thief" ? "active" : ""}`}
+                              onClick={() => setHostRole("thief")}
+                            >
+                              <strong>快来抓我！</strong>
+                              <span>当小偷 · 先跑 10 字</span>
+                            </button>
+                          </div>
+                        </div>
+                        <label className="field">
+                          <span>练习关卡</span>
+                          <select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+                            <option value="1">1 基准键</option>
+                            <option value="2">2 上排</option>
+                            <option value="3">3 下排</option>
+                            <option value="4">4 字母</option>
+                            <option value="5">5 单词</option>
+                            <option value="6">6 句子</option>
+                            <option value="7">7 数字</option>
+                            <option value="8">8 符号</option>
+                            <option value="9">9 组合键</option>
+                          </select>
+                        </label>
+                      </>
                     )}
                     <button className="btn battle" onClick={createRoom}>创建房间</button>
                   </div>

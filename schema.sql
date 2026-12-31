@@ -27,12 +27,15 @@ CREATE TABLE IF NOT EXISTS battle_rooms (
   code TEXT PRIMARY KEY,
   host_id TEXT NOT NULL,
   guest_id TEXT,
+  host_role TEXT NOT NULL DEFAULT 'police',
   status TEXT NOT NULL DEFAULT 'waiting',
   course_id INTEGER NOT NULL DEFAULT 1,
   speed_key TEXT NOT NULL DEFAULT 'easy',
   seed INTEGER NOT NULL,
+  round_no INTEGER NOT NULL DEFAULT 1,
   start_at INTEGER,
   winner_id TEXT,
+  win_reason TEXT,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );

@@ -56,14 +56,28 @@ export function createTypingEngine({ canvas, stage, onChange, onEvent, comboEl }
   let uiLocked = false;
   const battleCodeParam = String(new URLSearchParams(location.search).get("battle") || "").trim().toUpperCase();
   const hasValidBattleCode = /^[A-Z0-9]{4}$/.test(battleCodeParam);
+  const DEFAULT_CHASE_LEAD = 10;
   const battle = {
     active: hasValidBattleCode,
     code: hasValidBattleCode ? battleCodeParam : "",
     seed: 1,
-    started: false,
+    roundNo: 1,
+    startedRoundNo: 0,
+    finishedRoundNo: 0,
+    clockOffset: 0,
+    countdown: 0,
+    countdownTimer: null,
     pollTimer: null,
-    foeProgress: 0,
+    pollMs: 500,
+    reportInflight: false,
+    reportQueued: false,
+    myRole: "police",
+    foeRole: "thief",
+    foeTapeIdx: 0,
     foeName: "好友",
+    battleLen: BATTLE_LEN,
+    chaseLead: DEFAULT_CHASE_LEAD,
+    thiefGoal: BATTLE_LEN - DEFAULT_CHASE_LEAD,
     rng: null,
     room: null,
     statusText: "把邀请链接发给好友"
@@ -516,13 +530,21 @@ function startGame(courseId) {
   game.phase = "playing";
   if (battle.active) {
     battle.rng = mulberry32(battle.seed);
-    battle.started = true;
-    game.role = "police";
+    battle.startedRoundNo = battle.roundNo;
+    battle.foeTapeIdx = 0;
+    battle.countdown = 0;
+    game.role = battle.myRole;
     emit();
   }
   const isInsane = game.speedKey === "insane";
-  game.police = { pos: 60, v: 0, vehicle: isInsane && game.role === "thief" ? 2 : 0, stumble: 0, frozen: 0, slowed: 0, anim: 0 };
-  game.thief  = { pos: 380, v: 0, vehicle: isInsane && game.role === "police" ? 2 : 0, stumble: 0, frozen: 0, slowed: 0, anim: 0 };
+  const battleStartX = 70;
+  const battleSpan = TRACK_UNITS - 130;
+  const initPolicePos = battle.active ? battleStartX : 60;
+  const initThiefPos = battle.active
+    ? battleStartX + (battle.chaseLead / battle.battleLen) * battleSpan
+    : 380;
+  game.police = { pos: initPolicePos, v: 0, vehicle: !battle.active && isInsane && game.role === "thief" ? 2 : 0, stumble: 0, frozen: 0, slowed: 0, anim: 0 };
+  game.thief  = { pos: initThiefPos, v: 0, vehicle: !battle.active && isInsane && game.role === "police" ? 2 : 0, stumble: 0, frozen: 0, slowed: 0, anim: 0 };
   game.camX = 0;
   game.shake = 0;
   game.turboTimer = 0;
@@ -716,13 +738,13 @@ function handleKeyInput(ch, code) {
     flashKey(code, "hit");
 
     game.tapeIdx++;
+    if (battle.active) {
+      const myGoal = game.role === "thief" ? battle.thiefGoal : battle.battleLen;
+      if (game.tapeIdx > myGoal) game.tapeIdx = myGoal;
+    }
     renderTape();
     if (battle.active) {
       reportBattleProgress();
-      if (game.tapeIdx >= BATTLE_LEN) {
-        finishRound(true, "你先打完了，赢啦！", "胜利！");
-        return;
-      }
     }
     const nextItem = game.tape[game.tapeIdx];
     if (nextItem && nextItem.isWordStart && nextItem.wordText) {
@@ -856,7 +878,6 @@ function finishRound(playerWon, reasonText, stampText) {
   if (questCoins > 0) earnCoins(questCoins);
 
   writeSave(true);
-  if (battle.active) reportBattleProgress(true);
 
   const parts = [];
   if (playerWon) parts.push(`${isReviewCourse ? "复习破案" : "破案奖励"} +${bonusCoins}`);
@@ -949,10 +970,21 @@ function update(dt) {
     p.anim += dt * (4 + p.v * 0.14);
 
     if (battle.active) {
-      const foePos = 80 + battle.foeProgress * (TRACK_UNITS - 160);
-      r.pos += (foePos - r.pos) * Math.min(1, dt * 6);
-      r.anim += dt * 8;
-      p.pos = 80 + Math.min(1, game.tapeIdx / BATTLE_LEN) * (TRACK_UNITS - 160);
+      const startX = 70;
+      const span = TRACK_UNITS - 130;
+      const policeIdx = game.role === "police" ? game.tapeIdx : battle.foeTapeIdx;
+      const thiefIdx = game.role === "thief" ? game.tapeIdx : battle.foeTapeIdx;
+      const targetPolicePos = startX + Math.min(1, policeIdx / battle.battleLen) * span;
+      const targetThiefPos = startX + Math.min(1, (battle.chaseLead + thiefIdx) / battle.battleLen) * span;
+      if (game.role === "police") {
+        game.police.pos += (Math.min(targetPolicePos, game.thief.pos - 26) - game.police.pos) * Math.min(1, dt * 16);
+        game.thief.pos += (targetThiefPos - game.thief.pos) * Math.min(1, dt * 7);
+        game.thief.anim += dt * 8;
+      } else {
+        game.thief.pos += (targetThiefPos - game.thief.pos) * Math.min(1, dt * 16);
+        game.police.pos += (Math.min(targetPolicePos, game.thief.pos - 26) - game.police.pos) * Math.min(1, dt * 7);
+        game.police.anim += dt * 8;
+      }
     } else {
     // 对手冰冻/减速逻辑
     let rivalV = RIVAL_SPEEDS[game.speedKey] || RIVAL_SPEEDS.easy;
@@ -1913,6 +1945,7 @@ function drawEdgeRivalIndicator(W, H) {
 }
 
 function drawRadarBar(W) {
+  if (battle.active) return;
   const bx = 24, by = 12, bw = W - 48, bh = 24;
   ctx.fillStyle = "rgba(255,253,246,0.94)";
   ctx.strokeStyle = "#1f2430"; ctx.lineWidth = 2.5;
@@ -1951,66 +1984,177 @@ function roundRect(c, x, y, w, h, r) {
   c.closePath();
 }
 
+function stopBattleCountdown() {
+  if (battle.countdownTimer) {
+    clearInterval(battle.countdownTimer);
+    battle.countdownTimer = null;
+  }
+  battle.countdown = 0;
+}
+
 function stopBattlePoll() {
   if (battle.pollTimer) {
     clearInterval(battle.pollTimer);
     battle.pollTimer = null;
   }
+  stopBattleCountdown();
+}
+
+function setBattlePollInterval(ms) {
+  if (battle.pollTimer && battle.pollMs === ms) return;
+  if (battle.pollTimer) clearInterval(battle.pollTimer);
+  battle.pollMs = ms;
+  battle.pollTimer = setInterval(pollBattle, ms);
+}
+
+function ensureBattleCountdown() {
+  if (battle.countdownTimer) return;
+  battle.countdownTimer = setInterval(() => {
+    const data = battle.room;
+    if (!data || data.status !== "racing" || battle.startedRoundNo === battle.roundNo) {
+      stopBattleCountdown();
+      emit();
+      return;
+    }
+    const remainMs = (data.startAt || 0) - (Date.now() + battle.clockOffset);
+    if (remainMs <= 0) {
+      stopBattleCountdown();
+      startGame(data.courseId || 1);
+      return;
+    }
+    const nextSec = Math.max(1, Math.ceil(remainMs / 1000));
+    if (nextSec !== battle.countdown) {
+      battle.countdown = nextSec;
+      emit();
+    }
+  }, 100);
 }
 
 function renderBattleRoom(data) {
-    battle.room = data;
-    battle.statusText = data.status === "waiting"
-      ? (data.guestId ? "好友到了，可以开始" : "把邀请链接发给好友")
-      : data.status === "racing"
-        ? (Math.max(0, Math.ceil(((data.startAt || 0) - Date.now()) / 1000)) > 0
-          ? String(Math.max(0, Math.ceil(((data.startAt || 0) - Date.now()) / 1000)))
-          : "开始！")
-        : battle.statusText;
-    const foe = (data.racers || []).find((r) => r.id !== data.meId);
-    if (foe) {
-      battle.foeProgress = Math.min(1, (foe.tapeIdx || 0) / BATTLE_LEN);
-      battle.foeName = foe.nickname;
+  if (data.serverNow) {
+    battle.clockOffset = data.serverNow - Date.now();
+  }
+  battle.room = data;
+  battle.seed = data.seed || 1;
+  battle.roundNo = Number(data.roundNo) || 1;
+  battle.battleLen = Number(data.battleLen) || BATTLE_LEN;
+  battle.chaseLead = Number(data.chaseLead ?? DEFAULT_CHASE_LEAD);
+  battle.thiefGoal = Number(data.thiefGoal) || (battle.battleLen - battle.chaseLead);
+  battle.myRole = data.myRole === "thief" ? "thief" : "police";
+  battle.foeRole = battle.myRole === "police" ? "thief" : "police";
+
+  const foe = (data.racers || []).find((r) => r.id !== data.meId);
+  if (foe) {
+    battle.foeTapeIdx = Math.max(0, Number(foe.tapeIdx) || 0);
+    battle.foeName = foe.nickname;
+  }
+
+  if (data.status === "waiting") {
+    stopBattleCountdown();
+    ui.showResult = false;
+    ui.result = null;
+    game.phase = "battle";
+    game.role = battle.myRole;
+    battle.statusText = data.guestId
+      ? (data.hostId === data.meId ? "好友已就位，点下方按钮开追！" : "等房主点击开始追捕…")
+      : "把邀请链接发给好友吧";
+    setBattlePollInterval(500);
+  } else if (data.status === "racing") {
+    setBattlePollInterval(500);
+    if (battle.startedRoundNo !== battle.roundNo) {
+      ui.showResult = false;
+      ui.result = null;
+      game.phase = "battle";
+      game.role = battle.myRole;
+      const remainMs = (data.startAt || 0) - (Date.now() + battle.clockOffset);
+      if (remainMs <= 0) {
+        stopBattleCountdown();
+        startGame(data.courseId || 1);
+        return;
+      }
+      battle.countdown = Math.max(1, Math.ceil(remainMs / 1000));
+      battle.statusText = "准备开追！";
+      ensureBattleCountdown();
     }
-    if (data.status === "racing" && Date.now() >= (data.startAt || 0) && !battle.started && game.phase !== "playing") {
-      startGame(data.courseId || 1);
-    }
-    if (data.status === "finished") {
-      stopBattlePoll();
-      if (data.winnerId && data.winnerId !== data.meId && game.phase === "playing") {
-        finishRound(false, "好友先打完了，再来一局吧！", "差一点！");
+  } else if (data.status === "finished") {
+    stopBattleCountdown();
+    // 留在结算页时保持低频轮询，房主点“攻守互换 · 再来一局”时好友可自动同步进入下一局
+    setBattlePollInterval(1000);
+    if (battle.finishedRoundNo !== battle.roundNo && data.winnerId) {
+      battle.finishedRoundNo = battle.roundNo;
+      const playerWon = data.winnerId === data.meId;
+      const caught = data.winReason === "caught";
+      if (caught) {
+        game.police.pos = Math.max(70, game.thief.pos - 26);
+        game.shake = 10;
+        const tPt = sampleTrack(game.activeMap, Math.min(1, game.thief.pos / TRACK_UNITS), game.viewW, game.viewH);
+        spawnDustAt(tPt.x, tPt.y, 1, 20, "rgba(255,255,255,0.95)");
+        addPopup(tPt.x, tPt.y - 68, "抓住了!!", "#ef4444");
+      } else {
+        game.thief.pos = TRACK_UNITS - 50;
+      }
+      if (game.phase === "playing" || game.phase === "battle") {
+        let reasonText = "";
+        let stampText = "";
+        if (battle.myRole === "police") {
+          reasonText = playerWon
+            ? `神速追击！成功抓获好友 ${battle.foeName}！`
+            : `${battle.foeName} 抢先冲线溜走了，攻守互换再追！`;
+          stampText = playerWon ? "抓获归案！" : "让他跑了！";
+        } else {
+          reasonText = playerWon
+            ? `甩掉 ${battle.foeName} 冲过终点，成功大逃脱！`
+            : `被 ${battle.foeName} 追上抓住了，换你来抓他吧！`;
+          stampText = playerWon ? "成功逃脱！" : "落网啦！";
+        }
+        finishRound(playerWon, reasonText, stampText);
+        return;
       }
     }
-    emit();
   }
+  emit();
+}
 
 async function reportBattleProgress() {
   if (!battle.active || !cloudSession) return;
+  if (battle.reportInflight) {
+    battle.reportQueued = true;
+    return;
+  }
+  battle.reportInflight = true;
+  battle.reportQueued = false;
   try {
     const data = await battleRequest(cloudSession, {
       action: "progress",
       code: battle.code,
+      roundNo: battle.roundNo,
       tapeIdx: game.tapeIdx,
       hits: game.hits,
       misses: game.misses
     });
     renderBattleRoom(data);
-  } catch (_) {}
+  } catch (_) {
+  } finally {
+    battle.reportInflight = false;
+    if (battle.reportQueued && game.phase === "playing") {
+      reportBattleProgress();
+    }
+  }
 }
 
 async function pollBattle() {
   if (document.hidden || !battle.active || !cloudSession) return;
   try {
     const data = await fetchBattle(cloudSession, battle.code);
-    battle.seed = data.seed || 1;
     renderBattleRoom(data);
   } catch (err) {
-    battle.statusText = err.message || "房间连接失败"; emit();
+    battle.statusText = err.message || "房间连接失败";
+    emit();
   }
 }
 
 function onVisibilityChange() {
-  if (!document.hidden && battle.active && cloudSession && battle.room?.status !== "finished") {
+  if (!document.hidden && battle.active && cloudSession) {
     pollBattle();
   }
 }
@@ -2063,15 +2207,35 @@ function onVisibilityChange() {
       questDone: dq.items.filter((q) => q.done).length,
       questTotal: dq.items.length,
       shopDot: hasAffordableShopItem(save),
-      battle: {
-        active: battle.active,
-        code: battle.code,
-        statusText: battle.statusText,
-        room: battle.room,
-        meProgress: Math.round(Math.min(1, game.tapeIdx / BATTLE_LEN) * 100),
-        foeProgress: Math.round(battle.foeProgress * 100),
-        foeName: battle.foeName
-      },
+      battle: (() => {
+        const policeIdx = game.role === "police" ? game.tapeIdx : battle.foeTapeIdx;
+        const thiefIdx = game.role === "thief" ? game.tapeIdx : battle.foeTapeIdx;
+        const gap = Math.max(0, battle.chaseLead + thiefIdx - policeIdx);
+        const thiefLeft = Math.max(0, battle.thiefGoal - thiefIdx);
+        const racers = battle.room?.racers || [];
+        const policeRacer = racers.find((r) => r.role === "police");
+        const thiefRacer = racers.find((r) => r.role === "thief");
+        return {
+          active: battle.active,
+          code: battle.code,
+          statusText: battle.statusText,
+          room: battle.room,
+          countdown: battle.countdown,
+          myRole: battle.myRole,
+          foeRole: battle.foeRole,
+          foeName: battle.foeName,
+          roundNo: battle.roundNo,
+          battleLen: battle.battleLen,
+          chaseLead: battle.chaseLead,
+          thiefGoal: battle.thiefGoal,
+          policeName: policeRacer?.nickname || (battle.myRole === "police" ? (cloudSession?.nickname || "我") : battle.foeName),
+          thiefName: thiefRacer?.nickname || (battle.myRole === "thief" ? (cloudSession?.nickname || "我") : battle.foeName),
+          policeIdx,
+          thiefIdx,
+          gap,
+          thiefLeft
+        };
+      })(),
       ui: { ...ui }
     };
   }
@@ -2242,8 +2406,16 @@ function onVisibilityChange() {
       save = defaultSave();
       writeSave(true);
     },
+    async swapBattleRole() {
+      const data = await battleRequest(cloudSession, { action: "swap", code: battle.code });
+      renderBattleRoom(data);
+    },
     async startBattle() {
       const data = await battleRequest(cloudSession, { action: "start", code: battle.code });
+      renderBattleRoom(data);
+    },
+    async rematchBattle(swap = true) {
+      const data = await battleRequest(cloudSession, { action: "rematch", code: battle.code, swap });
       renderBattleRoom(data);
     }
   };
@@ -2258,13 +2430,12 @@ function onVisibilityChange() {
     if (!battle.active) return;
     game.phase = "battle";
     if (!cloudSession) {
-      battle.statusText = "对战前先登录";
+      battle.statusText = "好友喊你来追捕，先登录再进房间";
       emit();
       return;
     }
     try {
       const data = await battleRequest(cloudSession, { action: "join", code: battle.code });
-      battle.seed = data.seed || 1;
       renderBattleRoom(data);
     } catch (err) {
       try {
@@ -2275,9 +2446,8 @@ function onVisibilityChange() {
         return;
       }
     }
-    stopBattlePoll();
-    if (battle.room?.status !== "finished") {
-      battle.pollTimer = setInterval(pollBattle, 500);
+    if (!battle.pollTimer) {
+      setBattlePollInterval(battle.room?.status === "finished" ? 1000 : 500);
     }
   }
 
