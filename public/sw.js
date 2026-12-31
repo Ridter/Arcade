@@ -1,4 +1,4 @@
-const CACHE_NAME = "kidarcade-v14";
+const CACHE_NAME = "kidarcade-v15";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

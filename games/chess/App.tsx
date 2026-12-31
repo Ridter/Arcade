@@ -24,6 +24,7 @@ import QuizModal, { type QuizState } from "./QuizModal";
 import GameMenu from "./GameMenu";
 import MovesDrawer from "./MovesDrawer";
 import RecordsPage from "./RecordsPage";
+import ReplayPage from "./ReplayPage";
 import SettingsPage from "./SettingsPage";
 
 const GAME_ID = "chess";
@@ -142,7 +143,8 @@ export default function App() {
   const hintSearchingRef = useRef(false);
 
   const [prefs, setPrefs] = useState<Prefs>(prefsRef.current);
-  const [screen, setScreen] = useState<"game" | "records" | "settings">("game");
+  const [screen, setScreen] = useState<"game" | "records" | "replay" | "settings">("game");
+  const [replayRecord, setReplayRecord] = useState<any>(null);
   const [tick, setTick] = useState(0);
   const [aiThinking, setAiThinking] = useState(false);
   const [hintSearching, setHintSearching] = useState(false);
@@ -748,12 +750,31 @@ export default function App() {
       <RecordsPage
         records={records}
         onBack={() => { setScreen("game"); queueMicrotask(attachBoard); }}
+        onReplay={(rec) => {
+          setReplayRecord(rec);
+          setScreen("replay");
+        }}
         onDelete={(i) => {
           const next = loadRecords();
           next.splice(i, 1);
           localStorage.setItem(RECORD_KEY, JSON.stringify(next));
           setRecords(next);
         }}
+        onClearAll={() => {
+          localStorage.removeItem(RECORD_KEY);
+          setRecords([]);
+        }}
+      />
+    );
+  }
+
+  if (screen === "replay" && replayRecord) {
+    return (
+      <ReplayPage
+        record={replayRecord}
+        prefs={prefs}
+        onBack={() => setScreen("records")}
+        onDownload={download}
       />
     );
   }
@@ -936,6 +957,9 @@ export default function App() {
             <h2>{game.winner === 0 ? "和棋" : game.isAi() ? (game.winner === game.playerColor ? "你赢了！" : "NOVA-9 获胜") : game.isOnline() ? (game.winner === game.playerColor ? "你赢了！" : "对方获胜") : (game.winner > 0 ? "白方胜利" : "黑方胜利")}</h2>
             <p>{game.endReason()} · 共 {Math.ceil(game.history.length / 2)} 回合{streak >= 2 ? ` · 当前 ${streak} 连胜` : ""}</p>
             {!game.isOnline() && <button className="btn primary" onClick={() => { setModal(null); startLocal(game.mode, game.playerColor, game.difficulty.name); }}>再来一局</button>}
+            {game.history.length > 0 && (
+              <button className="btn" onClick={() => { setModal(null); setReplayRecord(game.toJson()); setScreen("replay"); }}>复盘本局</button>
+            )}
             <button className="btn" onClick={() => setModal({ type: "moves" })}>查看棋谱</button>
             <button className="btn" onClick={() => { setModal(null); leaveToLobby(); }}>返回</button>
           </motion.div>

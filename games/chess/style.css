@@ -679,28 +679,218 @@ body {
   cursor: not-allowed;
 }
 
+.chip.danger-chip {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.records-summary {
+  width: min(600px, 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 2px 4px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.records-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 56px 16px;
+  text-align: center;
+}
+
+.records-empty-icon {
+  font-size: 46px;
+  line-height: 1;
+  opacity: 0.55;
+}
+
 .record {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 12px 14px;
   background: var(--paper);
   border: 2.5px solid var(--ink);
-  border-radius: 14px;
-  box-shadow: 0 3px 0 var(--ink);
-  width: min(560px, 100%);
+  border-radius: 16px;
+  box-shadow: 0 3.5px 0 var(--ink);
+  width: min(600px, 100%);
   font-weight: 800;
 }
 
-.record button {
+.record-item {
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+}
+
+.record-item:hover {
+  background: #fefce8;
+}
+
+.record-item:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.record-badge {
+  flex: 0 0 auto;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 11px;
+  border: 2px solid var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.record-badge.win { background: #dcfce7; color: #166534; }
+.record-badge.lose { background: #fee2e2; color: #b91c1c; }
+.record-badge.draw { background: #fef3c7; color: #92400e; }
+.record-badge.dark { background: #e2e8f0; color: #1e293b; }
+
+.record-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.record-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.record-desc {
+  margin-top: 2px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.record-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.record-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.record-replay:hover { background: #bfdbfe; }
+
+.record-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
   background: #fee2e2;
   border: 2px solid var(--ink);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 0 9px;
   color: #b91c1c;
   cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
   font-weight: 900;
+}
+
+.record-del:hover { background: #fecaca; }
+
+.move-btn {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.move-btn:hover { background: #fef3c7; }
+.move-btn.active-ply {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.replay-controls {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px 12px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.replay-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.replay-step-num {
+  min-width: 24px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.replay-range {
+  flex: 1;
+  accent-color: var(--blue);
+  cursor: pointer;
+  height: 6px;
+}
+
+.replay-btns {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.replay-btns .bar-btn {
+  min-height: 44px;
+  padding: 6px 4px;
+}
+
+.replay-btns .bar-btn.play-btn {
+  background: var(--green);
+}
+
+.replay-btns .bar-btn.play-btn:hover:not(:disabled) {
+  background: #4ade80;
 }
 
 .setting {
@@ -972,6 +1162,15 @@ input[type="text"] {
   #bottom-player { order: 4; }
   .moves-box { display: none; }
   .actions { order: 5; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .replay-controls {
+    order: 5;
+    padding: 7px 9px;
+    gap: 6px;
+    border-radius: 13px;
+    box-shadow: 0 2.5px 0 var(--ink);
+  }
+  .replay-btns { gap: 5px; }
+  .replay-btns .bar-btn { min-height: 40px; }
   .bar-btn {
     min-height: 44px;
     padding: 4px 3px;
@@ -1018,6 +1217,7 @@ input[type="text"] {
     gap: 4px;
   }
   .chip { padding: 4px 9px; font-size: 0.8rem; }
+  .replay-screen .top-right .icon-chip span { display: none; }
   .psub { display: none; }
   .bar-btn { font-size: 0.75rem; min-height: 42px; }
   .btn-badge { padding: 1px 5px; font-size: 0.65rem; }
